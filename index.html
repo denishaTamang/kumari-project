@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kumari Internship Matchmaker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">Kumari<span>Intern</span></div>
+            <nav>
+                <a href="#" id="homeLink">Home</a>
+                <a href="#" id="jobsLink">Internships</a>
+                <a href="#" id="trainingsLink">Trainings</a>
+                <a href="#" id="contactLink">Contact</a>
+            </nav>
+            <button id="darkBtn">🌙 Dark</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>Find Your <span>Dream IT Internship</span> in Nepal</h1>
+                <p>Connect with top tech companies and get personalized training recommendations.</p>
+                <button class="green-btn" id="exploreBtn">Browse Internships →</button>
+            </div>
+            <div class="stats-box">
+                <div><span>100+</span><br>Internships</div>
+                <div><span>50+</span><br>Companies</div>
+                <div><span>90%</span><br>Placement</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="main">
+        <div class="card">
+            <h3>🎯 Select Your Skills</h3>
+            <p class="sub">Choose technologies you know to find matching internships</p>
+            <div class="skills-flex">
+                <div class="skill-group">
+                    <div class="skill-title" onclick="toggleGroup(this)">💻 Frontend ▼</div>
+                    <div class="skill-list">
+                        <button class="skill" data-skill="HTML">HTML</button>
+                        <button class="skill" data-skill="CSS">CSS</button>
+                        <button class="skill" data-skill="JavaScript">JavaScript</button>
+                        <button class="skill" data-skill="React">React</button>
+                        <button class="skill" data-skill="Tailwind">Tailwind</button>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-title" onclick="toggleGroup(this)">🎨 Design ▼</div>
+                    <div class="skill-list">
+                        <button class="skill" data-skill="Figma">Figma</button>
+                        <button class="skill" data-skill="Adobe XD">Adobe XD</button>
+                        <button class="skill" data-skill="User Research">User Research</button>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-title" onclick="toggleGroup(this)">⚙️ Backend ▼</div>
+                    <div class="skill-list">
+                        <button class="skill" data-skill="Python">Python</button>
+                        <button class="skill" data-skill="Node.js">Node.js</button>
+                        <button class="skill" data-skill="SQL">SQL</button>
+                        <button class="skill" data-skill="MongoDB">MongoDB</button>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-title" onclick="toggleGroup(this)">🔧 Tools ▼</div>
+                    <div class="skill-list">
+                        <button class="skill" data-skill="Git">Git</button>
+                        <button class="skill" data-skill="Docker">Docker</button>
+                        <button class="skill" data-skill="AWS">AWS</button>
+                    </div>
+                </div>
+            </div>
+            <div class="selected-area">
+                <span>📌 Your Skills:</span>
+                <span id="selectedSpan">None</span>
+                <button id="clearSkillsBtn">Clear All</button>
+            </div>
+        </div>
+
+        <div class="action-row">
+            <div class="resume-card">
+                <div class="resume-icon">📄</div>
+                <div class="resume-info">
+                    <h4>Upload Your CV</h4>
+                    <p>PDF, DOC up to 5MB</p>
+                    <input type="file" id="resumeFile" style="display:none">
+                    <button id="uploadBtn">Choose File</button>
+                    <span id="fileName">No file</span>
+                </div>
+            </div>
+            <button id="savedJobsBtn" class="saved-btn">⭐ Saved Jobs (<span id="savedCount">0</span>)</button>
+        </div>
+
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="🔍 Search job title..." class="search-input">
+            <select id="locationSelect" class="filter-select">
+                <option value="all">📍 All Locations</option>
+                <option value="Kathmandu">Kathmandu</option>
+                <option value="Lalitpur">Lalitpur</option>
+                <option value="Bhaktapur">Bhaktapur</option>
+            </select>
+            <select id="expSelect" class="filter-select">
+                <option value="all">⏱️ All Experience</option>
+                <option value="Fresher">Fresher</option>
+                <option value="1+ years">1+ years</option>
+            </select>
+        </div>
+
+        <div id="jobsGrid"></div>
+
+        <div class="pagination">
+            <button id="prevBtn" disabled>← Previous</button>
+            <span id="pageInfo">Page 1</span>
+            <button id="nextBtn">Next →</button>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div><span>7+</span><br>IT Internships</div>
+        <div><span>10+</span><br>Companies</div>
+        <div><span>5+</span><br>Trainings</div>
+        <div><span>100%</span><br>Free</div>
+    </div>
+
+    <footer>
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+        <div class="footer-container">
+            <div><h3>Kumari<span>Intern</span></h3><p>Find IT internships in Nepal</p></div>
+            <div><h4>Quick Links</h4><a href="#" id="footerHome">Home</a><a href="#" id="footerJobs">Internships</a><a href="#" id="footerTrainings">Trainings</a><a href="#" id="footerContact">Contact</a></div>
+            <div><h4>Contact</h4><p>📧 info@kumariintern.com</p><p>📞 01-5199600</p><p>📍 Kathmandu, Nepal</p></div>
+        </div>
+        <div class="footer-bottom">© 2026 KumariIntern</div>
+    </footer>
+
+    <div id="msgModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeMsg()">&times;</span>
+            <h3>💬 Message Company</h3>
+            <div id="msgCompany"></div>
+            <textarea id="msgText" rows="3" placeholder="Type your message..."></textarea>
+            <button id="sendMsgBtn">Send</button>
+        </div>
+    </div>
+
+    <div id="savedModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSaved()">&times;</span>
+            <h3>⭐ Saved Internships</h3>
+            <div id="savedList"></div>
+        </div>
+    </div>
+
+    <button id="backTop" class="back-top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
